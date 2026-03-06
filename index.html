@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Pawer Toon Live VIP</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root { --brand: #ff003c; --bg: #050505; --card: #151515; }
+        body { font-family: 'Cairo', sans-serif; background: var(--bg); color: #fff; margin: 0; overflow-x: hidden; }
+        
+        header { padding: 12px 15px; display: flex; justify-content: space-between; align-items: center; background: #000; border-bottom: 2px solid var(--brand); }
+        .logo { font-size: 19px; font-weight: 900; color: var(--brand); }
+
+        /* تأثير دخول الفيديو 🔥 */
+        #video-stage { 
+            position: relative; width: 100%; height: 250px; background: #000; overflow: hidden;
+            animation: videoEntrance 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+            box-shadow: 0 0 30px rgba(255, 0, 60, 0.4);
+        }
+        @keyframes videoEntrance {
+            0% { transform: scale(0.8) translateY(20px); opacity: 0; filter: brightness(2); }
+            100% { transform: scale(1) translateY(0); opacity: 1; filter: brightness(1); }
+        }
+
+        #unmute-layer { position: absolute; inset: 0; z-index: 100; background: rgba(0,0,0,0.85); display: flex; flex-direction: column; justify-content: center; align-items: center; border: none; color: white; cursor: pointer; }
+        #unmute-layer i { font-size: 55px; color: var(--brand); margin-bottom: 10px; }
+        
+        /* iframe مع حماية Sandbox لمنع الإعلانات المنبثقة */
+        iframe { 
+            width: 100%; height: 100%; border: none; 
+        }
+
+        .floating-emoji { position: absolute; bottom: 20px; font-size: 30px; pointer-events: none; z-index: 150; animation: floatUp 2s ease-out forwards; }
+        @keyframes floatUp { 0% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(-200px); opacity: 0; } }
+
+        .status-bar { background: #111; padding: 10px; overflow: hidden; border-bottom: 1px solid #222; }
+        .scrolling-text { white-space: nowrap; animation: scroll 20s linear infinite; color: #00ffea; font-size: 14px; font-weight: bold; }
+        @keyframes scroll { 0% { transform: translateX(100%); } 100% { transform: translateX(-200%); } }
+
+        .viewer-options { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; padding: 15px; }
+        .opt-btn { background: var(--card); border: 1px solid #333; color: #fff; padding: 12px; border-radius: 12px; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 13px; font-weight: bold; cursor: pointer; }
+
+        .emoji-bar { display: flex; justify-content: center; gap: 20px; padding: 12px; background: rgba(255,255,255,0.05); margin: 0 15px; border-radius: 30px; }
+        
+        .follow-us { padding: 20px; background: rgba(255,0,60,0.05); border-radius: 20px; margin: 15px; border: 1px dashed var(--brand); text-align: center; }
+        .fb-link { background: #1877f2; color: #fff; padding: 10px 20px; border-radius: 10px; text-decoration: none; font-weight: bold; display: inline-block; margin-top: 10px; }
+
+        @media (orientation: landscape) { #video-stage { height: 100vh; position: fixed; inset: 0; z-index: 2000; animation: none; } }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">PAWER TOON LIVE</div>
+    <div style="font-size: 12px; color: #aaa;"><i class="fas fa-users"></i> <span id="view-count">1,525</span></div>
+</header>
+
+<div id="video-stage">
+    <button id="unmute-layer" onclick="enableSound()">
+        <i class="fas fa-volume-up"></i>
+        <span>اضغط لتشغيل الصوت</span>
+    </button>
+    <iframe id="main-player" 
+            src="https://www.aflam4you.net/embed.php?vid=3066&autoplay=1&mute=0" 
+            sandbox="allow-forms allow-pointer-lock allow-same-origin allow-scripts allow-top-navigation"
+            allow="autoplay; volume"></iframe>
+</div>
+
+<div class="status-bar">
+    <div class="scrolling-text">أهلاً بكم في Pawer Toon.. نعدكم بتجربة مشاهدة خالية من الإعلانات المزعجة • شباب المستقبل دائماً معنا!</div>
+</div>
+
+<div class="viewer-options">
+    <button class="opt-btn" onclick="toggleCinema()"><i class="fas fa-moon"></i> وضع السينما</button>
+    <button class="opt-btn" onclick="enterFS()"><i class="fas fa-expand-arrows-alt"></i> ملء الشاشة</button>
+</div>
+
+<div class="emoji-bar">
+    <span style="font-size:25px; cursor:pointer;" onclick="spawnEmoji('❤️')">❤️</span>
+    <span style="font-size:25px; cursor:pointer;" onclick="spawnEmoji('🔥')">🔥</span>
+    <span style="font-size:25px; cursor:pointer;" onclick="spawnEmoji('😍')">😍</span>
+    <span style="font-size:25px; cursor:pointer;" onclick="spawnEmoji('👏')">👏</span>
+</div>
+
+<div class="follow-us">
+    <p>تابع صفحتنا الرسمية <b>Pawer Toon</b> لتصلك الحلقات الكاملة والمفاجآت!</p>
+    <a href="https://www.facebook.com/share/1JCAAxgToV/" target="_blank" class="fb-link"><i class="fab fa-facebook"></i> اشترك في صفحتنا</a>
+</div>
+
+<script>
+    function enableSound() {
+        document.getElementById('unmute-layer').style.display = 'none';
+        // إعادة تحميل الرابط مع الصوت
+        document.getElementById('main-player').src = "https://www.aflam4you.net/embed.php?vid=3066&autoplay=1&mute=0&volume=100";
+    }
+
+    function toggleCinema() {
+        document.body.style.background = (document.body.style.background === 'black') ? '' : 'black';
+    }
+
+    function enterFS() {
+        const el = document.getElementById('video-stage');
+        if(el.requestFullscreen) el.requestFullscreen();
+        else if(el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+    }
+
+    function spawnEmoji(emoji) {
+        const container = document.getElementById('video-stage');
+        const el = document.createElement('div');
+        el.className = 'floating-emoji';
+        el.innerText = emoji;
+        el.style.left = (Math.random() * 70 + 15) + '%';
+        container.appendChild(el);
+        setTimeout(() => el.remove(), 2000);
+    }
+
+    // نظام إشعار عند دخول الموقع 🔔
+    window.onload = function() {
+        setTimeout(() => {
+            alert("تم تفعيل درع الحماية VIP 🛡️ - مشاهدة ممتعة بدون إعلانات منبثقة!");
+        }, 1000);
+    };
+
+    setInterval(() => {
+        const count = document.getElementById('view-count');
+        let val = parseInt(count.innerText.replace(',', ''));
+        count.innerText = (val + Math.floor(Math.random() * 2)).toLocaleString();
+    }, 6000);
+</script>
+
+</body>
+</html>
